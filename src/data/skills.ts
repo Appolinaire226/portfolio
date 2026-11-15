@@ -18,6 +18,17 @@ export const skillGroups = [
     ],
   },
   {
+    title: "Windows system administration",
+    description:
+      "Administration of Windows Server environments, including directory services, network services and server roles.",
+    items: [
+      "Active Directory Domain Services (AD DS)",
+      "DHCP and DNS configuration",
+      "Web, FTP and mail server administration",
+      "User, group and access management",
+    ],
+  },
+  {
     title: "Cybersecurity",
     items: [
       "Authentication and access control",
