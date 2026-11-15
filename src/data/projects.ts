@@ -24,6 +24,23 @@ export const projects = [
 
   
   {
+    title: "Windows Server administration lab",
+    status: "Completed",
+    description:
+      "A Windows Server infrastructure lab featuring Active Directory Domain Services, DHCP, DNS, web, FTP, and mail server deployments.",
+    github:
+      "https://github.com/Appolinaire226/windows-server-administration-lab",
+    tags: [
+      "Windows Server",
+      "AD DS",
+      "DHCP",
+      "DNS",
+      "Web Server",
+      "FTP",
+      "Mail Server",
+    ],
+  },
+  {
     title: "Linux server hardening",
     status: "Planned",
     description:

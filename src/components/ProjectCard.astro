@@ -4,9 +4,10 @@ interface Props {
   status: string;
   description: string;
   tags: string[];
+  github?: string;
 }
 
-const { title, status, description, tags } = Astro.props;
+const { title, status, description, tags, github } = Astro.props;
 ---
 
 <article
@@ -33,4 +34,15 @@ const { title, status, description, tags } = Astro.props;
       </span>
     ))}
   </div>
+
+  {github && (
+    <a
+      href={github}
+      target="_blank"
+      rel="noreferrer"
+      class="mt-6 inline-flex w-fit rounded-lg border border-cyan-400/40 px-4 py-2 text-sm font-semibold text-cyan-300 transition hover:border-cyan-300 hover:text-cyan-200"
+    >
+      View repository
+    </a>
+  )}
 </article>
