@@ -6,6 +6,23 @@ export const projects = [
       "A professional portfolio designed to present my background, skills and technical projects.",
     tags: ["Astro", "TypeScript", "Tailwind CSS", "GitHub Pages"],
   },
+    {
+    title: "Windows Server administration lab",
+    status: "Completed",
+    description:
+      "A Windows Server infrastructure lab featuring Active Directory Domain Services, DHCP, DNS, web, FTP, and mail server deployments.",
+    tags: [
+      "Windows Server",
+      "AD DS",
+      "DHCP",
+      "DNS",
+      "Web Server",
+      "FTP",
+      "Mail Server",
+    ],
+  },
+
+  
   {
     title: "Linux server hardening",
     status: "Planned",
