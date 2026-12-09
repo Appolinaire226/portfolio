@@ -1,0 +1,47 @@
+---
+import { render } from "astro:content";
+import { Image } from "astro:assets";
+import Layout from "../../../layouts/Layout.astro";
+import { profile } from "../../../data/profile";
+import { skillGroups } from "../../../data/skills";
+import { pageUrl } from "../../../i18n/routes";
+import { ui } from "../../../i18n/ui";
+import { projectPaths, statusColor } from "../../../lib/projects";
+
+export const getStaticPaths = projectPaths;
+const { locale, project } = Astro.props;
+const { data } = project;
+const { Content } = await render(project);
+const skills = skillGroups.filter((group) => data.skills.includes(group.id));
+const t = ui[locale];
+---
+
+<Layout {locale} title={`${data.title} | ${profile.name}`} description={data.summary}>
+  <main class="mx-auto max-w-4xl px-6 py-16 sm:px-10">
+    <a class="text-cyan-400" href={pageUrl(locale, "projects")}>← {t.projects.back}</a>
+    <p class:list={["mt-8 font-semibold", statusColor[data.status]]}>
+      {t.projects[data.status]} · {t.projects[data.context]}{data.period && ` · ${data.period}`}
+    </p>
+    <h1 class="mt-4 text-4xl font-bold text-white sm:text-6xl">{data.title}</h1>
+    <p class="mt-6 text-lg leading-8 text-slate-300">{data.summary}</p>
+    {data.cover && <Image class="mt-8 rounded-xl" src={data.cover} alt={data.title} />}
+    <h2 class="mt-8 text-xl font-semibold">{t.projects.technologies}</h2>
+    <ul class="mt-2 flex flex-wrap gap-3 text-slate-300">
+      {data.technologies.map((tag) => <li>{tag}</li>)}
+    </ul>
+    {skills.length > 0 && <section class="mt-6">
+      <h2 class="text-xl font-semibold">{t.nav.skills}</h2>
+      <ul class="mt-2 flex flex-wrap gap-4">
+        {skills.map((group) => <li><a class="text-cyan-400" href={pageUrl(locale, "skills") + "#" + group.id}>{group[locale].title}</a></li>)}
+      </ul>
+    </section>}
+    <article class="mt-10 text-slate-300 [&_h2]:mt-8 [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:text-white [&_p]:mt-3">
+      <Content />
+    </article>
+    {data.repo && <a class="mt-6 inline-block text-cyan-400" href={data.repo}>{t.projects.repo}</a>}
+    {data.evidence && data.evidence.length > 0 && <section class="mt-8">
+      <h2 class="text-xl font-semibold">{t.projects.evidence}</h2>
+      <ul>{data.evidence.map(({ label, file }) => <li><a href={file} class="text-cyan-400">{label}</a></li>)}</ul>
+    </section>}
+  </main>
+</Layout>

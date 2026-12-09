@@ -1,12 +1,15 @@
 ---
 import Layout from "../../layouts/Layout.astro";
-import { localePaths } from "../../i18n/routes";
+import { localePaths, pageUrl } from "../../i18n/routes";
 import { ui } from "../../i18n/ui";
 import { profile } from "../../data/profile";
 import { skillGroups } from "../../data/skills";
+import { projectsFor, projectSlug } from "../../lib/projects";
+
 export const getStaticPaths = localePaths;
 const { locale } = Astro.props;
 const t = ui[locale];
+const projects = await projectsFor(locale);
 ---
 
 <Layout {locale} title={`${t.nav.skills} | ${profile.name}`} description={t.skills.summary}>
@@ -42,6 +45,14 @@ const t = ui[locale];
               <li class="flex items-start gap-3">
                 <span class="mt-2 h-2 w-2 rounded-full bg-cyan-400"></span>
                 <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+          <ul class="mt-6 space-y-2">
+            {projects.filter(({ data }) => data.skills.includes(id)).map((project) => (
+              <li>
+                <a class="text-cyan-400" href={pageUrl(locale, "projects/" + projectSlug(project))}>{project.data.title}</a>
+                <span class="text-sm text-slate-300"> · {t.projects[project.data.status]}</span>
               </li>
             ))}
           </ul>
