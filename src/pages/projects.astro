@@ -33,13 +33,7 @@ import { projects } from "../data/projects.ts";
 
     <section class="mt-16 grid gap-6">
       {projects.map((project) => (
-        <ProjectCard
-          title={project.title}
-          status={project.status}
-          description={project.description}
-          tags={project.tags}
-          github={project.github}
-        />
+        <ProjectCard {...project} />
       ))}
     </section>
   </main>
