@@ -1,38 +1,36 @@
 ---
-import Footer from "../components/Footer.astro";
-import Header from "../components/Header.astro";
-import Layout from "../layouts/Layout.astro";
-import { skillGroups } from "../data/skills.ts";
+import Layout from "../../layouts/Layout.astro";
+import { localePaths } from "../../i18n/routes";
+import { ui } from "../../i18n/ui";
+import { profile } from "../../data/profile";
+import { skillGroups } from "../../data/skills";
+export const getStaticPaths = localePaths;
+const { locale } = Astro.props;
+const t = ui[locale];
 ---
 
-<Layout
-  title="Skills | Appolinaire Adouabou"
-  description="Skills of Appolinaire Adouabou in networking, Linux, cybersecurity and system administration."
->
-  <Header />
+<Layout {locale} title={`${t.nav.skills} | ${profile.name}`} description={t.skills.summary}>
 
   <main class="mx-auto max-w-6xl px-6 py-20 sm:px-10">
     <section>
       <p
         class="text-sm font-semibold uppercase tracking-[0.2em] text-cyan-400"
       >
-        Skills
+        {t.nav.skills}
       </p>
 
       <h1 class="mt-4 text-5xl font-bold tracking-tight text-white sm:text-7xl">
-        Technical skills I am building.
+        {t.skills.heading}
       </h1>
 
       <p class="mt-8 max-w-3xl text-lg leading-8 text-slate-400">
-        I am developing a practical foundation in networking, Linux
-        administration, security and technical tooling through projects and
-        labs.
+        {t.skills.summary}
       </p>
     </section>
 
     <section class="mt-16 grid gap-8 md:grid-cols-2">
-      {skillGroups.map((group) => (
-        <article class="rounded-xl border border-slate-800 bg-slate-900 p-8">
+      {skillGroups.map(({ id, [locale]: group }) => (
+        <article id={id} class="rounded-xl border border-slate-800 bg-slate-900 p-8">
           <h2 class="text-2xl font-semibold text-white">{group.title}</h2>
 
           {group.description && (
@@ -51,6 +49,4 @@ import { skillGroups } from "../data/skills.ts";
       ))}
     </section>
   </main>
-
-  <Footer />
 </Layout>

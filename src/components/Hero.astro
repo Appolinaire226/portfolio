@@ -1,27 +1,12 @@
 ---
-interface Props {
-  name: string;
-  title: string;
-  location: string;
-  internshipPeriod: string;
-  cvUrl: string;
-  githubUrl?: string;
-  linkedinUrl?: string;
-  email?: string;
-  profileImage?: string;
-}
-
-const {
-  name,
-  title,
-  location,
-  internshipPeriod,
-  cvUrl,
-  githubUrl = "https://github.com/Appolinaire226",
-  linkedinUrl,
-  email = "contact@appolinaire.me",
-  profileImage = "/images/profile.webp",
-} = Astro.props;
+import { pageUrl, type Locale } from "../i18n/routes";
+import { ui } from "../i18n/ui";
+import { profile } from "../data/profile";
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = ui[locale];
+const { name, email, location, github: githubUrl, linkedin: linkedinUrl, cv: cvUrl, image: profileImage } = profile;
+const { title, internshipPeriod } = profile[locale];
 ---
 
 <section
@@ -31,7 +16,7 @@ const {
     <p
       class="mb-5 text-sm font-semibold uppercase tracking-[0.3em] text-cyan-400"
     >
-      Personal portfolio
+      {t.home.portfolio}
     </p>
 
     <h1
@@ -45,17 +30,15 @@ const {
     </h2>
 
     <p class="mt-8 max-w-3xl text-lg leading-8 text-slate-400 sm:text-xl">
-      I am developing my skills in computer networks, Linux, systems
-      administration and cybersecurity through practical and documented
-      projects.
+      {t.home.intro}
     </p>
 
     <div class="mt-8 flex flex-wrap gap-4">
       <a
-        href="/projects"
+        href={pageUrl(locale, "projects")}
         class="rounded-lg bg-cyan-400 px-6 py-3 text-base font-semibold text-slate-950 shadow-[0_0_30px_rgba(34,211,238,0.35)] transition hover:bg-cyan-300"
       >
-        View my projects
+        {t.home.projects}
       </a>
 
       <a
@@ -63,14 +46,14 @@ const {
         download
         class="rounded-lg border border-slate-600 px-6 py-3 text-base font-semibold text-slate-200 transition hover:border-cyan-400 hover:text-cyan-400"
       >
-        Download CV
+        {t.nav.cv}
       </a>
 
       <a
-        href="/contact"
+        href={pageUrl(locale, "contact")}
         class="rounded-lg border border-cyan-400 px-6 py-3 text-base font-semibold text-cyan-400 transition hover:bg-cyan-400/10"
       >
-        Contact me
+        {t.home.contact}
       </a>
     </div>
 
@@ -80,7 +63,7 @@ const {
         aria-hidden="true"
       ></span>
 
-      <span>Looking for an internship in {location}</span>
+      <span>{t.home.internship} · {location}</span>
 
       <span class="text-slate-500" aria-hidden="true">·</span>
 
@@ -116,7 +99,7 @@ const {
             href={`mailto:${email}`}
             class="text-slate-400 transition hover:text-cyan-400"
           >
-            Email →
+            {t.nav.email} →
           </a>
         )
       }
@@ -134,7 +117,7 @@ const {
 
       <img
         src={profileImage}
-        alt={`Portrait of ${name}`}
+        alt={`${t.home.portrait} ${name}`}
         width="288"
         height="288"
         loading="eager"

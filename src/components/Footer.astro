@@ -1,4 +1,9 @@
 ---
+import { type Locale } from "../i18n/routes";
+import { ui } from "../i18n/ui";
+import { profile } from "../data/profile";
+interface Props { locale: Locale }
+const t = ui[Astro.props.locale];
 const year = new Date().getFullYear();
 ---
 
@@ -7,12 +12,12 @@ const year = new Date().getFullYear();
     class="mx-auto flex max-w-6xl flex-col gap-5 px-6 py-8 text-sm text-slate-500 sm:px-10 md:flex-row md:items-center md:justify-between"
   >
     <p>
-      © {year} Appolinaire Adouabou. All rights reserved.
+      © {year} {profile.name}. {t.nav.rights}
     </p>
 
     <div class="flex flex-wrap gap-5">
       <a
-        href="https://github.com/Appolinaire226"
+        href={profile.github}
         target="_blank"
         rel="noopener noreferrer"
         class="transition hover:text-cyan-400"
@@ -21,18 +26,18 @@ const year = new Date().getFullYear();
       </a>
 
       <a
-        href="mailto:contact@appolinaire.me"
+        href={`mailto:${profile.email}`}
         class="transition hover:text-cyan-400"
       >
-        Email
+        {t.nav.email}
       </a>
 
       <a
-        href="/cv/appolinaire-adouabou-cv.pdf"
+        href={profile.cv}
         download
         class="transition hover:text-cyan-400"
       >
-        Download CV
+        {t.nav.cv}
       </a>
     </div>
   </div>

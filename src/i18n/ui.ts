@@ -10,7 +10,7 @@ export const ui = {
       "menu": "Menu",
       "main": "Navigation principale",
       "language": "Langue",
-      "cv": "Télécharger le CV",
+      "cv": "Télécharger le CV (français)",
       "email": "E-mail",
       "rights": "Tous droits réservés."
     },
@@ -113,7 +113,7 @@ export const ui = {
       "menu": "Menu",
       "main": "Main navigation",
       "language": "Language",
-      "cv": "Download CV",
+      "cv": "Download CV (French)",
       "email": "Email",
       "rights": "All rights reserved."
     },
